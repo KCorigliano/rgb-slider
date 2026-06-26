@@ -1,25 +1,41 @@
-import logo from './logo.svg';
+import React, { Component } from 'react';
 import './App.css';
+import ColorRow from './components/ColorRow/ColorRow';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+class App extends Component {
+  state = {
+    r: 0,
+    g: 0,
+    b: 0
+  };
+
+  render() {
+    const { r, g, b } = this.state;
+
+    return (
+      <div className="App">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '40px', padding: '40px'}}>
+          
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <ColorRow label="R" value={r} onChange={(value) => this.setState({ r: value })} />
+            <ColorRow label="G" value={g} onChange={(value) => this.setState({ g: value })} />
+            <ColorRow label="B" value={b} onChange={(value) => this.setState({ b: value })} />
+          </div>
+
+          <div 
+            style={{ 
+              backgroundColor: `rgb(${r}, ${g}, ${b})`,
+              width: '200px',
+              height: '200px',
+              borderRadius: '12px',
+              border: '2px solid black',
+            }}
+          />
+          
+        </div>
+      </div>
+    );
+  }
 }
 
 export default App;
